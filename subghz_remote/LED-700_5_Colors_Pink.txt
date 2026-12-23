@@ -1,0 +1,12 @@
+Filetype: Flipper SubRem Map file
+Version: 1
+UP: /ext/subghz/LED-700_Remote/17_Light_Pink.sub
+DOWN: /ext/subghz/LED-700_Remote/14_Dusty_Pink.sub
+LEFT: /ext/subghz/LED-700_Remote/21_Magenta.sub
+RIGHT: /ext/subghz/LED-700_Remote/22_Purple.sub
+OK: /ext/subghz/LED-700_Remote/23_Violet.sub
+ULABEL: Light pink
+DLABEL: Dusty pink
+LLABEL: Magenta
+RLABEL: Purple
+OKLABEL: Violet

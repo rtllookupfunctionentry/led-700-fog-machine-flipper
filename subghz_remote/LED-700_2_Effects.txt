@@ -1,0 +1,12 @@
+Filetype: Flipper SubRem Map file
+Version: 1
+UP: /ext/subghz/LED-700_Remote/07_Jump.sub
+DOWN: /ext/subghz/LED-700_Remote/08_Gradual_Change.sub
+LEFT: /ext/subghz/LED-700_Remote/09_Pulse_Change.sub
+RIGHT: /ext/subghz/LED-700_Remote/10_Telescopic.sub
+OK: /ext/subghz/LED-700_Remote/24_Light_Off.sub
+ULABEL: Jump
+DLABEL: Gradual
+LLABEL: Pulse
+RLABEL: Telescopic
+OKLABEL: Light off

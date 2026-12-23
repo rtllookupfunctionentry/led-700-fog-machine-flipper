@@ -14,6 +14,22 @@ Start with `04_Red`, `05_Green` and `24_Light_Off`, which are easy to confirm by
 
 **Will it work on your machine?** Unknown. Every code starts with `20 CD`. That could be shared by every LED-700 or be specific to this one remote, and a single remote can't settle it. If you try it, please open an issue and say whether it worked.
 
+## Using it as an on-screen remote
+
+The [`subghz_remote`](subghz_remote) folder has map files for the third-party **Sub-GHz Remote** app ([source](https://github.com/DarkFlippers/SubGHz_Remote)), so you can press buttons instead of opening files one at a time. The app has five buttons per map, so the remote is split into five maps:
+
+| Map | Up | Down | Left | Right | OK |
+|---|---|---|---|---|---|
+| `LED-700_1_Main` | ON | OFF | Brightness ▼ | Brightness ▲ | Light off |
+| `LED-700_2_Effects` | Jump | Gradual change | Pulse change | Telescopic | Light off |
+| `LED-700_3_Colors_Basic` | Red | Green | Blue | Yellow | Light off |
+| `LED-700_4_Colors_Blue` | Light blue | Deep blue | Cyan | Turquoise | Indigo |
+| `LED-700_5_Colors_Pink` | Light pink | Dusty pink | Magenta | Purple | Violet |
+
+1. Copy the `LED-700_Remote` folder to `SD Card/subghz/` as above. The maps point to that exact location, so don't rename or move it.
+2. Copy the `.txt` files to `SD Card/subghz/remote/`. This is the folder used by the Momentum version of the app; other versions may use a different one.
+3. Open **Sub-GHz Remote** and choose a map.
+
 ## The fog machine
 
 The LED-700 is a small party/stage fogger with `LED -700` printed on the side. It appears to be a generic design: near-identical 700 W, 8-LED machines are sold under several brand names.
@@ -151,13 +167,14 @@ The same 24-bit check applies when loading saved Princeton files, so these codes
 | Folder | Contents |
 |---|---|
 | [`LED-700_Remote`](LED-700_Remote) | **Use these.** Rebuilt from the decoded codes with exact 400 / 1200 / 12 000 µs timing |
+| [`subghz_remote`](subghz_remote) | Map files for the Sub-GHz Remote app |
 | [`raw_captures`](raw_captures) | The original recordings with only the filenames changed. Try these if a clean file doesn't work |
 
 Captured on 2026-12-23 with a Flipper Zero running Momentum firmware (`mntm-dev`, `d3f89dfe`).
 
 The original recordings contain 3–4 complete copies of the code, often a partly garbled first one, and random noise after the button is released. The noise is just the receiver turning up its gain once the signal stops. The clean files contain five perfect repeats and nothing else, so they're consistent and quicker to send.
 
-In both, `RAW_Data` is a list of durations in microseconds: positive means transmitting, negative means silent. This is the start of `01_ON.sub`, which spells out `0010`:
+In both sets of `.sub` files, `RAW_Data` is a list of durations in microseconds: positive means transmitting, negative means silent. This is the start of `01_ON.sub`, which spells out `0010`:
 
 ```text
 RAW_Data: 400 -1200 400 -1200 1200 -400 400 -1200 ...

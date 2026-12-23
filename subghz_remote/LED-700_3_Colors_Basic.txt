@@ -1,0 +1,12 @@
+Filetype: Flipper SubRem Map file
+Version: 1
+UP: /ext/subghz/LED-700_Remote/04_Red.sub
+DOWN: /ext/subghz/LED-700_Remote/05_Green.sub
+LEFT: /ext/subghz/LED-700_Remote/06_Blue.sub
+RIGHT: /ext/subghz/LED-700_Remote/13_Yellow.sub
+OK: /ext/subghz/LED-700_Remote/24_Light_Off.sub
+ULABEL: Red
+DLABEL: Green
+LLABEL: Blue
+RLABEL: Yellow
+OKLABEL: Light off

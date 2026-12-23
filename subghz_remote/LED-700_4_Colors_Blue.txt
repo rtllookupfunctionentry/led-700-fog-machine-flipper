@@ -1,0 +1,12 @@
+Filetype: Flipper SubRem Map file
+Version: 1
+UP: /ext/subghz/LED-700_Remote/16_Light_Blue.sub
+DOWN: /ext/subghz/LED-700_Remote/20_Deep_Blue.sub
+LEFT: /ext/subghz/LED-700_Remote/18_Cyan.sub
+RIGHT: /ext/subghz/LED-700_Remote/19_Turquoise.sub
+OK: /ext/subghz/LED-700_Remote/15_Indigo.sub
+ULABEL: Light blue
+DLABEL: Deep blue
+LLABEL: Cyan
+RLABEL: Turquoise
+OKLABEL: Indigo
