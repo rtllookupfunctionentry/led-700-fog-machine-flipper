@@ -40,7 +40,7 @@ A [photo of another unit's data plate](https://www.ebay.com/itm/146950274099) na
 
 - **Front:** one nozzle surrounded by 8 LEDs that light the fog as it leaves
 - **Top:** fluid tank with a white screw cap, and a tube feeding fluid into the body
-- **Back:** power switch, indicator lamp, power socket with fuse, and a fluid level window. Some units also have a 3-pin "Manual controller" socket for a wired remote
+- **Back:** one power switch for both fog and lights, indicator lamp, power socket with fuse, and a fluid level window. Some units also have a 3-pin "Manual controller" socket for a wired remote
 - **In the box:** machine, power cable, one remote, manual, bracket and two screws
 
 ### Specifications
@@ -50,6 +50,7 @@ These come from the product charts and details in three listings for this machin
 | Spec | Listed value |
 |---|---|
 | Power | 700 W |
+| Voltage | Two versions: AC 220–240 V 50 Hz, or AC 110–120 V 60 Hz (from data plates) |
 | Lights | 8 × 3 W RGB LEDs |
 | Tank | 250–260 ml (one listing says 150 ml) |
 | Warm-up | 2–3 minutes |
@@ -61,16 +62,16 @@ These come from the product charts and details in three listings for this machin
 | Fuse | 5 A (printed on one unit) |
 | Remote range | 50 m without interference (one listing) |
 
-> **Check the voltage on your own data plate.** The charts say 110–220 V, but the photographed plate says **AC 110–120 V, 60 Hz only**. There are probably different versions for different countries, so don't trust the listing.
+> **Check the voltage on your own data plate before plugging it in.** The ZQ10140 comes in two versions. The machine these files were captured from is marked **AC 220–240 V, 50 Hz**, while the one in the listing photo is marked **AC 110–120 V, 60 Hz**. The product charts say "110–220 V", which suggests one machine handles both. The plates say otherwise.
 
 ### Using it
 
 From the instructions in the listing images:
 
 1. Fill the tank so the metal end of the fluid tube is fully covered.
-2. Switch on at the back and let it warm up for 2–3 minutes.
+2. Switch on at the back and let it warm up for 2–3 minutes. The lights need this switch on too, so nothing on the remote works without it.
 3. Press the fog button on the remote for a burst of about 20 seconds. It then reheats by itself before the next one.
-4. Pick light colours with the remote. Fog and lights can be used together or separately.
+4. Pick light colours with the remote. You can use the lights without making fog, but the machine still has to be switched on, so expect the heater to warm up as well.
 
 ### How this kind of machine works
 
