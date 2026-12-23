@@ -1,0 +1,168 @@
+# LED-700 fog machine remote for Flipper Zero
+
+All 23 buttons of the 433.92 MHz remote that comes with the "LED-700" fog machine (black metal box, 8 RGB LEDs), captured with a Flipper Zero, decoded, and rebuilt as clean `.sub` files.
+
+> **Status:** the clean files decode to exactly the same codes as the original captures, but they **have not been tested on the machine yet**. The untouched captures are included too.
+
+## Quick start
+
+1. Copy the [`LED-700_Remote`](LED-700_Remote) folder to `SD Card/subghz/` on your Flipper.
+2. Open **Sub-GHz → Saved → LED-700_Remote**.
+3. Pick a button and press **Send** once. Each file already repeats its code five times.
+
+Start with `04_Red`, `05_Green` and `24_Light_Off`, which are easy to confirm by eye.
+
+**Will it work on your machine?** Unknown. Every code starts with `20 CD`. That could be shared by every LED-700 or be specific to this one remote, and a single remote can't settle it. If you try it, please open an issue and say whether it worked.
+
+## The fog machine
+
+The LED-700 is a small party/stage fogger with `LED -700` printed on the side. It appears to be a generic design: near-identical 700 W, 8-LED machines are sold under several brand names.
+
+What can be seen on it:
+
+- Black metal case with vent holes, rubber feet, and a tilting bracket for carrying or hanging
+- Fluid tank with a white screw cap on top, and a tube feeding fluid into the body
+- One front nozzle, surrounded by 8 LEDs that light the fog as it leaves
+
+### Specifications
+
+I found no official manual or datasheet. These are **seller claims**, taken from search excerpts of [an eBay listing titled "LED-700"](https://www.ebay.com/itm/146950274099), and not measured. Check the label on your own unit, **especially the voltage**.
+
+| Spec | Seller claim |
+|---|---|
+| Power | 700 W |
+| Supply | AC 110–220 V, 50 Hz |
+| Warm-up | about 2–3 minutes |
+| Fog distance | about 3 m |
+| Fog duration | about 22 seconds |
+| "Oil pot" capacity | 150 ml |
+| Remote range | 50 m without interference |
+
+Listings for similar 700 W machines disagree with each other: tanks from 150 ml to 500 ml, and remote ranges from 10 m to 100 m.
+
+### How this kind of machine works
+
+1. A heating element warms a metal block. A thermostat controls its temperature.
+2. When fog is triggered, a small pump pushes water-based fluid from the tank through the hot block.
+3. The fluid vaporises, leaves through the nozzle, and condenses into fog in the cooler air.
+4. Pumping cools the block. Once it drops too far, the thermostat blocks fogging until it has reheated.
+
+That last step matters when testing these files: **a cold machine may ignore a perfectly good ON signal.** The LED buttons are a better first test. Short bursts with pauses also keep fog available longer than one continuous run.
+
+### Care and safety
+
+Based on the manual for a comparable 700 W machine, the [Eliminator Amber Fog 700 LED](https://goknight.com/content/documentation/Amber%20FOG%20700%20LED%20User%20Manual.pdf). It is a different product, so your own manual takes priority.
+
+- Use water-based fog fluid only. Never add oil, fuel or perfume.
+- Don't run it dry: that damages the pump and heater.
+- Unplug it before refilling, and when you're done. The heater draws power whenever it's plugged in.
+- Keep it at least 1 m from anything flammable, and keep the vents clear.
+- Clean it about every 40 hours of use by running cleaning solution through it in a ventilated space.
+- If it rattles or makes little fog, switch it off and check the fluid level, hose and filter.
+
+Also remember that the nozzle gets hot, and that fog can set off smoke detectors. Because a remote can start the machine, don't trigger it when you can't see it.
+
+## The remote
+
+The remote has 23 buttons. The first four rows are laid out on a three-column grid and the last three rows have four columns. Each code is the button's position, counted left to right and top to bottom:
+
+| | | | |
+|---|---|---|---|
+| `01` ON | *(blank, `02`)* | `03` OFF | |
+| `04` Red | `05` Green | `06` Blue | |
+| `07` Jump | `08` Gradual change | `09` Pulse change | |
+| `10` Telescopic | `11` Brightness ▲ | `12` Brightness ▼ | |
+| `13` Yellow | `14` Dusty pink | `15` Indigo | `16` Light blue |
+| `17` Light pink | `18` Cyan | `19` Turquoise | `20` Deep blue |
+| `21` Magenta | `22` Purple | `23` Violet | `24` Light off |
+
+- **ON / OFF** most likely control the fog, since the lights have their own **Light off** button. This hasn't been confirmed.
+- **Jump, Gradual change, Pulse change, Telescopic** are the light effects, named as printed. "Telescopic" is hard to read in the photo I worked from, and may be a translation of a "breathing" effect.
+- **Buttons 13–23** have no printed names. The colour names are guesses from a product photo.
+- **`02` is never sent.** It falls exactly on the empty space between ON and OFF, which suggests the same electronics are used for a 24-button version.
+
+Buttons were matched to codes by recording order. The numbering and that gap at `02` fit the layout exactly.
+
+## The signal
+
+| Property | Value |
+|---|---|
+| Frequency | 433.92 MHz (as tuned on the Flipper) |
+| Modulation | OOK / ASK, Flipper preset AM650 (`FuriHalSubGhzPresetOok650Async`) |
+| Encoding | Pulse width, 1:3 ratio |
+| Length | 32 bits, most significant bit first |
+| Code type | Fixed: no rolling code or encryption |
+
+### Timing
+
+Measured over 85 complete frames from all 23 captures:
+
+| Part | Nominal | Measured median | Measured range |
+|---|---|---|---|
+| `0`: on, then off | 400 / 1200 µs | 409 / 1200 µs | 357–453 / 1148–1244 µs |
+| `1`: on, then off | 1200 / 400 µs | 1209 / 392 µs | 1161–1255 / 350–448 µs |
+| End pulse | 400 µs | – | – |
+| Gap between repeats | 12 000 µs | 12 064 µs | – |
+
+One frame is 32 × 1600 + 400 + 12 000 = **63.6 ms**. Each capture holds 3–4 complete copies from one press.
+
+### Code layout
+
+```text
+  20 CD       01        FE
+ └──┬──┘   └──┬──┘   └──┬──┘
+ address    button    button inverted (error check)
+```
+
+- **Address (16 bits):** `20 CD` in every capture.
+- **Button (8 bits):** the decimal position written as hex digits (BCD). Button 10 is `0x10`, not `0x0A`.
+- **Check (8 bits):** every bit of the button byte flipped, so `button XOR check = FF`.
+
+This is the same address / command / inverted-command layout as the extended NEC infrared protocol, sent by radio with different timing.
+
+Worked example, **ON**:
+
+```text
+hex   2    0    C    D    0    1    F    E
+bits  0010 0000 1100 1101 0000 0001 1111 1110
+```
+
+### All codes
+
+| Button | Code | Button | Code | Button | Code |
+|---|---|---|---|---|---|
+| ON | `20CD01FE` | Telescopic | `20CD10EF` | Cyan | `20CD18E7` |
+| OFF | `20CD03FC` | Brightness ▲ | `20CD11EE` | Turquoise | `20CD19E6` |
+| Red | `20CD04FB` | Brightness ▼ | `20CD12ED` | Deep blue | `20CD20DF` |
+| Green | `20CD05FA` | Yellow | `20CD13EC` | Magenta | `20CD21DE` |
+| Blue | `20CD06F9` | Dusty pink | `20CD14EB` | Purple | `20CD22DD` |
+| Jump | `20CD07F8` | Indigo | `20CD15EA` | Violet | `20CD23DC` |
+| Gradual change | `20CD08F7` | Light blue | `20CD16E9` | Light off | `20CD24DB` |
+| Pulse change | `20CD09F6` | Light pink | `20CD17E8` | | |
+
+### Why the Flipper's normal Read doesn't recognise it
+
+The pulses look just like Princeton (PT2262 / EV1527 style), with the same 1:3 ratio and similar timing. But the Flipper's [Princeton decoder](https://github.com/Next-Flip/Momentum-Firmware/blob/dev/lib/subghz/protocols/princeton.c) only accepts frames of exactly 24 bits, and this remote sends 32. No other built-in decoder picked it up either, so it had to be recorded with **Read RAW**.
+
+The same 24-bit check applies when loading saved Princeton files, so these codes can't be stored as Princeton key files. That's why everything here is in RAW format.
+
+## The capture files
+
+| Folder | Contents |
+|---|---|
+| [`LED-700_Remote`](LED-700_Remote) | **Use these.** Rebuilt from the decoded codes with exact 400 / 1200 / 12 000 µs timing |
+| [`raw_captures`](raw_captures) | The original recordings with only the filenames changed. Try these if a clean file doesn't work |
+
+Captured on 2026-12-23 with a Flipper Zero running Momentum firmware (`mntm-dev`, `d3f89dfe`).
+
+The original recordings contain 3–4 complete copies of the code, often a partly garbled first one, and random noise after the button is released. The noise is just the receiver turning up its gain once the signal stops. The clean files contain five perfect repeats and nothing else, so they're consistent and quicker to send.
+
+In both, `RAW_Data` is a list of durations in microseconds: positive means transmitting, negative means silent. This is the start of `01_ON.sub`, which spells out `0010`:
+
+```text
+RAW_Data: 400 -1200 400 -1200 1200 -400 400 -1200 ...
+```
+
+## Before you transmit
+
+Only use these on equipment you own or have permission to control, and follow your local radio rules. 433.92 MHz is not licence-free everywhere.
