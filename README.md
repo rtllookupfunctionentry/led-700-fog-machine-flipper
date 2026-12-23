@@ -1,6 +1,6 @@
 # LED-700 fog machine remote for Flipper Zero
 
-All 23 buttons of the 433.92 MHz remote that comes with the "LED-700" fog machine (black metal box, 8 RGB LEDs), captured with a Flipper Zero, decoded, and rebuilt as clean `.sub` files.
+All 23 buttons of the 433.92 MHz remote that comes with the "LED-700" fog machine, model **ZQ10140** (black metal box, 8 RGB LEDs), captured with a Flipper Zero, decoded, and rebuilt as clean `.sub` files.
 
 > **Status:** the colour buttons are **tested and working** on the real machine. ON, OFF, the effects and brightness haven't been tried yet, but they were captured and rebuilt the same way and are expected to work. The untouched captures are included too.
 
@@ -12,7 +12,7 @@ All 23 buttons of the 433.92 MHz remote that comes with the "LED-700" fog machin
 
 Start with `04_Red`, `05_Green` and `24_Light_Off`, which are easy to confirm by eye.
 
-**Will it work on your machine?** Unknown. Every code starts with `20 CD`. That could be shared by every LED-700 or be specific to this one remote, and a single remote can't settle it. If you try it, please open an issue and say whether it worked.
+**Will it work on your machine?** Unknown. Every code starts with `20 CD`. That could be shared by every LED-700 or be specific to this one remote, and a single remote can't settle it. If you try it, please open an issue with the model number from your data plate and say whether it worked.
 
 ## Using it as an on-screen remote
 
@@ -32,29 +32,45 @@ The [`subghz_remote`](subghz_remote) folder has map files for the third-party **
 
 ## The fog machine
 
-The LED-700 is a small party/stage fogger with `LED -700` printed on the side. It appears to be a generic design: near-identical 700 W, 8-LED machines are sold under several brand names.
+The LED-700 is a small party/stage fogger with `LED -700` printed on the side. The actual model number is on the data plate: **ZQ10140**, confirmed on the machine these files were captured from. It's also sold as **ZQ10140US**, under various brand names or none.
 
-What can be seen on it:
+A [photo of another unit's data plate](https://www.ebay.com/itm/146950274099) names the manufacturer as **Dongguan Tong Global Industrial Co., Ltd.** (China).
 
-- Black metal case with vent holes, rubber feet, and a tilting bracket for carrying or hanging
-- Fluid tank with a white screw cap on top, and a tube feeding fluid into the body
-- One front nozzle, surrounded by 8 LEDs that light the fog as it leaves
+### What's on it
+
+- **Front:** one nozzle surrounded by 8 LEDs that light the fog as it leaves
+- **Top:** fluid tank with a white screw cap, and a tube feeding fluid into the body
+- **Back:** power switch, indicator lamp, power socket with fuse, and a fluid level window. Some units also have a 3-pin "Manual controller" socket for a wired remote
+- **In the box:** machine, power cable, one remote, manual, bracket and two screws
 
 ### Specifications
 
-I found no official manual or datasheet. These are **seller claims**, taken from search excerpts of [an eBay listing titled "LED-700"](https://www.ebay.com/itm/146950274099), and not measured. Check the label on your own unit, **especially the voltage**.
+These come from the product charts and details in three listings for this machine ([1](https://www.ebay.com/itm/198039500415), [2](https://www.ebay.com/itm/407396563781), [3](https://www.ebay.com/itm/146950274099)). They're seller figures, not measurements, and they don't always agree.
 
-| Spec | Seller claim |
+| Spec | Listed value |
 |---|---|
 | Power | 700 W |
-| Supply | AC 110–220 V, 50 Hz |
-| Warm-up | about 2–3 minutes |
-| Fog distance | about 3 m |
-| Fog duration | about 22 seconds |
-| "Oil pot" capacity | 150 ml |
-| Remote range | 50 m without interference |
+| Lights | 8 × 3 W RGB LEDs |
+| Tank | 250–260 ml (one listing says 150 ml) |
+| Warm-up | 2–3 minutes |
+| Fog per burst | about 20 seconds (listed from 17 to 30) |
+| Reheat between bursts | about 20 seconds |
+| Fog distance | 2–4 m |
+| Size | 9.8 × 5.1 × 5.1 in (about 25 × 13 × 13 cm) |
+| Weight | 4 lb (about 1.8 kg) |
+| Fuse | 5 A (printed on one unit) |
+| Remote range | 50 m without interference (one listing) |
 
-Listings for similar 700 W machines disagree with each other: tanks from 150 ml to 500 ml, and remote ranges from 10 m to 100 m.
+> **Check the voltage on your own data plate.** The charts say 110–220 V, but the photographed plate says **AC 110–120 V, 60 Hz only**. There are probably different versions for different countries, so don't trust the listing.
+
+### Using it
+
+From the instructions in the listing images:
+
+1. Fill the tank so the metal end of the fluid tube is fully covered.
+2. Switch on at the back and let it warm up for 2–3 minutes.
+3. Press the fog button on the remote for a burst of about 20 seconds. It then reheats by itself before the next one.
+4. Pick light colours with the remote. Fog and lights can be used together or separately.
 
 ### How this kind of machine works
 
@@ -67,11 +83,13 @@ That last step matters when testing these files: **a cold machine may ignore a p
 
 ### Care and safety
 
-Based on the manual for a comparable 700 W machine, the [Eliminator Amber Fog 700 LED](https://goknight.com/content/documentation/Amber%20FOG%20700%20LED%20User%20Manual.pdf). It is a different product, so your own manual takes priority.
+The warnings printed on the back say: indoor use only, keep dry, adult supervision, never run it without liquid, **don't point the fog at people**, unplug before changing the fuse, and use only the same size and type of fuse.
+
+The rest is based on the manual for a comparable 700 W machine, the [Eliminator Amber Fog 700 LED](https://goknight.com/content/documentation/Amber%20FOG%20700%20LED%20User%20Manual.pdf). It is a different product, so your own manual takes priority.
 
 - Use water-based fog fluid only. Never add oil, fuel or perfume.
 - Don't run it dry: that damages the pump and heater.
-- Unplug it before refilling, and when you're done. The heater draws power whenever it's plugged in.
+- Switch it off and unplug it before refilling, and when you're done. The heater keeps running while it's switched on.
 - Keep it at least 1 m from anything flammable, and keep the vents clear.
 - Clean it about every 40 hours of use by running cleaning solution through it in a ventilated space.
 - If it rattles or makes little fog, switch it off and check the fluid level, hose and filter.
@@ -92,14 +110,19 @@ The remote has 23 buttons. The first four rows are laid out on a three-column gr
 | `17` Light pink | `18` Cyan | `19` Turquoise | `20` Deep blue |
 | `21` Magenta | `22` Purple | `23` Violet | `24` Light off |
 
-- **ON / OFF** most likely control the fog, since the lights have their own **Light off** button. This hasn't been confirmed.
+- **ON / OFF** should control the fog. The machine comes with only this remote, its instructions mention a fog button, and the lights have their own **Light off** button. Not tested yet.
 - **Jump, Gradual change, Pulse change, Telescopic** are the light effects, named as printed. "Telescopic" is hard to read in the photo I worked from, and may be a translation of a "breathing" effect.
-- **Buttons 13–23** have no printed names. The colour names are guesses from a product photo.
+- **Buttons 13–23** have no printed names. The colour names are guesses from a product image, and the colours printed on real remotes may look different.
 - **`02` is never sent.** It falls exactly on the empty space between ON and OFF, which suggests the same electronics are used for a 24-button version.
 
 Buttons were matched to codes by recording order. The numbering and that gap at `02` fit the layout exactly.
 
 ## The signal
+
+**It's radio, not infrared.** One product chart says "IR Remote Control", but the codes were captured at 433.92 MHz and the colour buttons work when sent from a Flipper's Sub-GHz radio.
+
+The manufacturer also holds an FCC certification for a 433.92 MHz remote, [2BDUY-ZQ01011](https://fccid.io/2BDUY-ZQ01011). It covers its party lights and a different-looking remote. The ZQ10140 isn't on its [model list](https://fccid.io/2BDUY-ZQ01011/Letter/Model-Difference-6988798), so it shows the company uses this frequency, not that the two remotes share codes.
+
 
 | Property | Value |
 |---|---|
