@@ -2,7 +2,7 @@
 
 All 23 buttons of the 433.92 MHz remote that comes with the "LED-700" fog machine (black metal box, 8 RGB LEDs), captured with a Flipper Zero, decoded, and rebuilt as clean `.sub` files.
 
-> **Status:** the clean files decode to exactly the same codes as the original captures, but they **have not been tested on the machine yet**. The untouched captures are included too.
+> **Status:** the colour buttons are **tested and working** on the real machine. ON, OFF, the effects and brightness haven't been tried yet, but they were captured and rebuilt the same way and are expected to work. The untouched captures are included too.
 
 ## Quick start
 
