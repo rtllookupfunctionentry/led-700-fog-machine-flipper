@@ -40,7 +40,7 @@ A [photo of another unit's data plate](https://www.ebay.com/itm/146950274099) na
 
 - **Front:** one nozzle surrounded by 8 LEDs that light the fog as it leaves
 - **Top:** fluid tank with a white screw cap, and a tube feeding fluid into the body
-- **Back:** one power switch for both fog and lights, indicator lamp, power socket with fuse, and a fluid level window. Some units also have a 3-pin "Manual controller" socket for a wired remote
+- **Back:** one power switch for both fog and lights, indicator lamp, power socket with fuse, and a fluid level window. Some units also have a 3-pin "Manual controller" socket ([not for audio or DMX](#the-3-pin-manual-controller-socket))
 - **In the box:** machine, power cable, one remote, manual, bracket and two screws
 
 ### Specifications
@@ -72,6 +72,14 @@ From the instructions in the listing images:
 2. Switch on at the back and let it warm up for 2–3 minutes. The lights need this switch on too, so nothing on the remote works without it.
 3. Press the fog button on the remote for a burst of about 20 seconds. It then reheats by itself before the next one.
 4. Pick light colours with the remote. You can use the lights without making fog, but the machine still has to be switched on, so expect the heater to warm up as well.
+
+### The 3-pin "Manual controller" socket
+
+It looks like an XLR socket, but it's for a **wired remote**: a button on a cable that makes fog. A [very similar machine's manual](https://manuals.plus/asin/B0CR15FVT7) calls it the "Wired Remote Control Jack".
+
+> **Warning: don't plug audio, DJ or DMX gear into it.** On some fog machines the wired remote switches the pump directly, so the pins can carry **mains voltage**. I found no pinout for the ZQ10140, so treat the socket as live: don't probe it or connect anything except a wired remote made for this exact model. The same plug doesn't mean the same wiring.
+
+I found no sign of DMX support on this machine, such as a DMX label or a way to set an address.
 
 ### How this kind of machine works
 
